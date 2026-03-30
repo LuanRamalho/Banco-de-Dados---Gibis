@@ -1,0 +1,218 @@
+[
+    {
+        "id": "13e25741-8851-4d6e-96a5-568f129bb77c",
+        "titulo": "Cascão",
+        "volume": "1",
+        "edicao": "298",
+        "paginas": "36",
+        "editora": "Globo"
+    },
+    {
+        "id": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+        "titulo": "Mônica",
+        "volume": "2",
+        "edicao": "150",
+        "paginas": "68",
+        "editora": "Panini"
+    },
+    {
+        "id": "b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e",
+        "titulo": "Cebolinha",
+        "volume": "1",
+        "edicao": "45",
+        "paginas": "80",
+        "editora": "Abril"
+    },
+    {
+        "id": "c3d4e5f6-a7b8-6c7d-0e1f-2a3b4c5d6e7f",
+        "titulo": "Tio Patinhas",
+        "volume": "1",
+        "edicao": "600",
+        "paginas": "120",
+        "editora": "Abril"
+    },
+    {
+        "id": "d4e5f6a7-b8c9-7d8e-1f2a-3b4c5d6e7f8g",
+        "titulo": "Homem-Aranha",
+        "volume": "3",
+        "edicao": "12",
+        "paginas": "52",
+        "editora": "Panini"
+    },
+    {
+        "id": "e5f6a7b8-c9d0-8e9f-2a3b-4c5d6e7f8g9h",
+        "titulo": "Batman: O Cavaleiro das Trevas",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "220",
+        "editora": "Panini"
+    },
+    {
+        "id": "f6a7b8c9-d0e1-9f0a-3b4c-5d6e7f8g9h0i",
+        "titulo": "Tex",
+        "volume": "1",
+        "edicao": "500",
+        "paginas": "114",
+        "editora": "Mythos"
+    },
+    {
+        "id": "g7h8i9j0-k1l2-0m1n-4o5p-6q7r8s9t0u1v",
+        "titulo": "Naruto",
+        "volume": "1",
+        "edicao": "72",
+        "paginas": "190",
+        "editora": "Panini"
+    },
+    {
+        "id": "h8i9j0k1-l2m3-1n2o-5p6q-7r8s9t0u1v2w",
+        "titulo": "Dragon Ball Z",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "200",
+        "editora": "Conrad"
+    },
+    {
+        "id": "i9j0k1l2-m3n4-2o3p-6q7r-8s9t0u1v2w3x",
+        "titulo": "X-Men",
+        "volume": "2",
+        "edicao": "100",
+        "paginas": "148",
+        "editora": "Panini"
+    },
+    {
+        "id": "j0k1l2m3-n4o5-3p4q-7r8s-9t0u1v2w3x4y",
+        "titulo": "Chico Bento",
+        "volume": "1",
+        "edicao": "320",
+        "paginas": "50",
+        "editora": "Globo"
+    },
+    {
+        "id": "k1l2m3n4-o5p6-4q5r-8s9t-0u1v2w3x4y5z",
+        "titulo": "Superman",
+        "volume": "4",
+        "edicao": "5",
+        "paginas": "64",
+        "editora": "Ebal"
+    },
+    {
+        "id": "l2m3n4o5-p6q7-5r6s-9t0u-1v2w3x4y5z6a",
+        "titulo": "Turma da Mônica Jovem",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "130",
+        "editora": "Panini"
+    },
+    {
+        "id": "m3n4o5p6-q7r8-6s7t-0u1v-2w3x4y5z6a7b",
+        "titulo": "Pato Donald",
+        "volume": "1",
+        "edicao": "2450",
+        "paginas": "48",
+        "editora": "Abril"
+    },
+    {
+        "id": "n4o5p6q7-r8s9-7t8u-1v2w-3x4y5z6a7b8c",
+        "titulo": "Spawn",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "32",
+        "editora": "Abril"
+    },
+    {
+        "id": "o5p6q7r8-s9t0-8u9v-2w3x-4y5z6a7b8c9d",
+        "titulo": "Sandman",
+        "volume": "1",
+        "edicao": "10",
+        "paginas": "240",
+        "editora": "Vertigo"
+    },
+    {
+        "id": "p6q7r8s9-t0u1-9v0w-3x4y-5z6a7b8c9d0e",
+        "titulo": "One Piece",
+        "volume": "1",
+        "edicao": "100",
+        "paginas": "208",
+        "editora": "Panini"
+    },
+    {
+        "id": "q7r8s9t0-u1v2-0w1x-4y5z-6a7b8c9d0e1f",
+        "titulo": "Zagor",
+        "volume": "1",
+        "edicao": "150",
+        "paginas": "96",
+        "editora": "Mythos"
+    },
+    {
+        "id": "r8s9t0u1-v2w3-1x2y-5z6a-7b8c9d0e1f2g",
+        "titulo": "Ken Parker",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "98",
+        "editora": "CLUQ"
+    },
+    {
+        "id": "s9t0u1v2-w3x4-2y3z-6a7b-8c9d0e1f2g3h",
+        "titulo": "Mickey Mouse",
+        "volume": "1",
+        "edicao": "800",
+        "paginas": "50",
+        "editora": "Abril"
+    },
+    {
+        "id": "t0u1v2w3-x4y5-3z4a-7b8c-9d0e1f2g3h4i",
+        "titulo": "The Walking Dead",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "144",
+        "editora": "HQM"
+    },
+    {
+        "id": "u1v2w3x4-y5z6-4a5b-8c9d-0e1f2g3h4i5j",
+        "titulo": "V de Vingança",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "296",
+        "editora": "Panini"
+    },
+    {
+        "id": "v2w3x4y5-z6a7-5b6c-9d0e-1f2g3h4i5j6k",
+        "titulo": "Watchmen",
+        "volume": "1",
+        "edicao": "1",
+        "paginas": "416",
+        "editora": "Panini"
+    },
+    {
+        "id": "w3x4y5z6-a7b8-6c7d-0e1f-2g3h4i5j6k7l",
+        "titulo": "Turma da Arrepiada",
+        "volume": "1",
+        "edicao": "12",
+        "paginas": "32",
+        "editora": "Globo"
+    },
+    {
+        "id": "x4y5z6a7-b8c9-7d8e-1f2g-3h4i5j6k7l8m",
+        "titulo": "Zé Carioca",
+        "volume": "1",
+        "edicao": "2000",
+        "paginas": "32",
+        "editora": "Abril"
+    },
+    {
+        "id": "y5z6a7b8-c9d0-8e9f-2a3b-4c5d6e7f8g9h",
+        "titulo": "Wolverine",
+        "volume": "2",
+        "edicao": "50",
+        "paginas": "100",
+        "editora": "Panini"
+    },
+    {
+        "id": "z6a7b8c9-d0e1-9f0a-3b4c-5d6e7f8g9h0i",
+        "titulo": "Lanterna Verde",
+        "volume": "1",
+        "edicao": "25",
+        "paginas": "68",
+        "editora": "Panini"
+    }
+]
