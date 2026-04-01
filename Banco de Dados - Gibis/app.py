@@ -1,7 +1,6 @@
 import customtkinter as ctk
 import json
 import os
-import uuid
 from tkinter import messagebox
 
 # Configurações de tema para ficar moderno e colorido
@@ -18,14 +17,20 @@ class AppGibis(ctk.CTk):
         super().__init__()
 
         self.title("Catálogo de Gibis - Luan")
-        self.geometry("1100x700")
+        self.geometry("1100x750")
         self.minsize(800, 600)
 
-        # Configurando o grid principal (1 linha, 2 colunas: Sidebar e Área Principal)
+        # Variáveis de Paginação
+        self.itens_por_pagina = 16
+        self.pagina_atual = 0
+        self.dados_filtrados = []
+
+        # Configurando o grid principal
         self.grid_rowconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=1)
 
         self.dados_gibis = self.carregar_dados()
+        self.dados_filtrados = self.dados_gibis.copy()
 
         self.criar_interface()
         self.renderizar_cards()
@@ -86,15 +91,31 @@ class AppGibis(ctk.CTk):
         btn_buscar.grid(row=0, column=1)
 
         btn_limpar = ctk.CTkButton(self.frame_busca, text="Limpar", fg_color="#E63946", hover_color="#c42f3a", command=self.limpar_busca, width=100)
-        btn_limpar.grid(row=0, column=2, padx=(10, 0))
+        btn_limpar.grid(row=0, column=2, padx=(10, 15))
+
+        # Contador de Dados (Lado Direito)
+        self.label_total = ctk.CTkLabel(self.frame_busca, text="Total: 0", font=("Arial", 16, "bold"), text_color="#3A86FF")
+        self.label_total.grid(row=0, column=3)
 
         # Área dos Cards (Scrollable)
         self.scroll_cards = ctk.CTkScrollableFrame(self.main_area)
         self.scroll_cards.grid(row=1, column=0, sticky="nsew")
         
-        # Configurando o grid da área de cards para se ajustar ao maximizar
-        for i in range(4): # 4 colunas para distribuir os cards
+        for i in range(4): 
             self.scroll_cards.grid_columnconfigure(i, weight=1)
+
+        # ================= BARRA DE PAGINAÇÃO =================
+        self.frame_paginacao = ctk.CTkFrame(self.main_area, fg_color="transparent")
+        self.frame_paginacao.grid(row=2, column=0, pady=(10, 0))
+
+        self.btn_anterior = ctk.CTkButton(self.frame_paginacao, text="◀ Anterior", width=100, command=self.pagina_anterior)
+        self.btn_anterior.pack(side="left", padx=10)
+
+        self.label_paginacao = ctk.CTkLabel(self.frame_paginacao, text="Página 1", font=("Arial", 14, "bold"))
+        self.label_paginacao.pack(side="left", padx=20)
+
+        self.btn_proximo = ctk.CTkButton(self.frame_paginacao, text="Próximo ▶", width=100, command=self.proxima_pagina)
+        self.btn_proximo.pack(side="left", padx=10)
 
     # ================= FUNCIONALIDADES CRUD =================
     def adicionar_gibi(self):
@@ -109,7 +130,6 @@ class AppGibis(ctk.CTk):
             return
 
         novo_gibi = {
-            "id": str(uuid.uuid4()),
             "titulo": titulo,
             "volume": volume,
             "edicao": edicao,
@@ -120,43 +140,30 @@ class AppGibis(ctk.CTk):
         self.dados_gibis.append(novo_gibi)
         self.salvar_dados()
         self.limpar_formulario()
+        self.dados_filtrados = self.dados_gibis.copy()
         self.renderizar_cards()
 
-    def deletar_gibi(self, id_gibi):
+    def deletar_gibi(self, gibi_objeto):
         resposta = messagebox.askyesno("Confirmar", "Deseja realmente excluir este gibi?")
         if resposta:
-            self.dados_gibis = [g for g in self.dados_gibis if g["id"] != id_gibi]
+            self.dados_gibis.remove(gibi_objeto)
             self.salvar_dados()
+            self.dados_filtrados = self.dados_gibis.copy()
             self.renderizar_cards()
 
     def editar_gibi(self, gibi):
-        # Cria uma janela pop-up para edição
         janela_edicao = ctk.CTkToplevel(self)
         janela_edicao.title(f"Editar - {gibi['titulo']}")
         janela_edicao.geometry("400x450")
-        janela_edicao.transient(self) # Mantém focada acima da principal
+        janela_edicao.transient(self)
         
         ctk.CTkLabel(janela_edicao, text="Editar Gibi", font=("Arial", 20, "bold")).pack(pady=15)
 
-        e_titulo = ctk.CTkEntry(janela_edicao, width=300)
-        e_titulo.insert(0, gibi['titulo'])
-        e_titulo.pack(pady=10)
-
-        e_volume = ctk.CTkEntry(janela_edicao, width=300)
-        e_volume.insert(0, gibi['volume'])
-        e_volume.pack(pady=10)
-
-        e_edicao = ctk.CTkEntry(janela_edicao, width=300)
-        e_edicao.insert(0, gibi['edicao'])
-        e_edicao.pack(pady=10)
-
-        e_paginas = ctk.CTkEntry(janela_edicao, width=300)
-        e_paginas.insert(0, gibi['paginas'])
-        e_paginas.pack(pady=10)
-
-        e_editora = ctk.CTkEntry(janela_edicao, width=300)
-        e_editora.insert(0, gibi['editora'])
-        e_editora.pack(pady=10)
+        e_titulo = ctk.CTkEntry(janela_edicao, width=300); e_titulo.insert(0, gibi['titulo']); e_titulo.pack(pady=10)
+        e_volume = ctk.CTkEntry(janela_edicao, width=300); e_volume.insert(0, gibi['volume']); e_volume.pack(pady=10)
+        e_edicao = ctk.CTkEntry(janela_edicao, width=300); e_edicao.insert(0, gibi['edicao']); e_edicao.pack(pady=10)
+        e_paginas = ctk.CTkEntry(janela_edicao, width=300); e_paginas.insert(0, gibi['paginas']); e_paginas.pack(pady=10)
+        e_editora = ctk.CTkEntry(janela_edicao, width=300); e_editora.insert(0, gibi['editora']); e_editora.pack(pady=10)
 
         def salvar_edicao():
             gibi['titulo'] = e_titulo.get()
@@ -170,57 +177,76 @@ class AppGibis(ctk.CTk):
 
         ctk.CTkButton(janela_edicao, text="Salvar Alterações", fg_color="#3A86FF", command=salvar_edicao).pack(pady=20)
 
-    # ================= BUSCA E RENDERIZAÇÃO =================
+    # ================= PAGINAÇÃO E BUSCA =================
+    def proxima_pagina(self):
+        if (self.pagina_atual + 1) * self.itens_por_pagina < len(self.dados_filtrados):
+            self.pagina_atual += 1
+            self.renderizar_cards()
+
+    def pagina_anterior(self):
+        if self.pagina_atual > 0:
+            self.pagina_atual -= 1 
+            self.renderizar_cards()
+
     def buscar_gibis(self):
         termo = self.entry_busca.get().lower()
-        resultados = [g for g in self.dados_gibis if termo in g['titulo'].lower() or termo in g['editora'].lower()]
-        self.renderizar_cards(resultados)
+        self.dados_filtrados = [g for g in self.dados_gibis if termo in g['titulo'].lower() or termo in g['editora'].lower()]
+        self.pagina_atual = 0
+        self.renderizar_cards()
 
     def limpar_busca(self):
         self.entry_busca.delete(0, ctk.END)
+        self.dados_filtrados = self.dados_gibis.copy()
+        self.pagina_atual = 0
         self.renderizar_cards()
 
     def limpar_formulario(self):
-        self.entry_titulo.delete(0, ctk.END)
-        self.entry_volume.delete(0, ctk.END)
-        self.entry_edicao.delete(0, ctk.END)
-        self.entry_paginas.delete(0, ctk.END)
-        self.entry_editora.delete(0, ctk.END)
+        for entry in [self.entry_titulo, self.entry_volume, self.entry_edicao, self.entry_paginas, self.entry_editora]:
+            entry.delete(0, ctk.END)
 
-    def renderizar_cards(self, lista_gibis=None):
-        # Limpa os cards atuais
+    def renderizar_cards(self):
         for widget in self.scroll_cards.winfo_children():
             widget.destroy()
 
-        gibis_para_mostrar = lista_gibis if lista_gibis is not None else self.dados_gibis
+        # Atualizar contador de dados
+        self.label_total.configure(text=f"Total: {len(self.dados_filtrados)}")
+
+        # Cálculo do fatiamento para paginação
+        inicio = self.pagina_atual * self.itens_por_pagina
+        fim = inicio + self.itens_por_pagina
+        gibis_pagina = self.dados_filtrados[inicio:fim]
+
+        # Atualizar labels e botões de paginação
+        total_paginas = max(1, (len(self.dados_filtrados) + self.itens_por_pagina - 1) // self.itens_por_pagina)
+        self.label_paginacao.configure(text=f"Página {self.pagina_atual + 1} de {total_paginas}")
+        
+        self.btn_anterior.configure(state="normal" if self.pagina_atual > 0 else "disabled")
+        self.btn_proximo.configure(state="normal" if fim < len(self.dados_filtrados) else "disabled")
 
         coluna = 0
         linha = 0
-        max_colunas = 4 # Número de colunas no grid responsivo
+        max_colunas = 4 
 
-        for i, gibi in enumerate(gibis_para_mostrar):
-            cor_card = CORES_CARDS[i % len(CORES_CARDS)] # Alterna as cores vibrantes
+        for i, gibi in enumerate(gibis_pagina):
+            cor_card = CORES_CARDS[(inicio + i) % len(CORES_CARDS)]
 
-            # Criando o Card
             card = ctk.CTkFrame(self.scroll_cards, fg_color=cor_card, corner_radius=15, height=180)
             card.grid(row=linha, column=coluna, padx=10, pady=10, sticky="nsew")
-            card.grid_propagate(False) # Mantém o tamanho do frame fixo
+            card.grid_propagate(False)
 
-            # Textos do Card
             ctk.CTkLabel(card, text=gibi['titulo'], font=("Arial", 16, "bold"), text_color="white", wraplength=180).pack(pady=(10, 5), padx=10)
             
             info_text = f"Vol: {gibi['volume']} | Ed: {gibi['edicao']}\nPágs: {gibi['paginas']}\nEd: {gibi['editora']}"
             ctk.CTkLabel(card, text=info_text, font=("Arial", 12), text_color="white").pack(pady=5)
 
-            # Botões de Ação do Card
             frame_botoes = ctk.CTkFrame(card, fg_color="transparent")
             frame_botoes.pack(side="bottom", pady=10)
 
-            btn_edit = ctk.CTkButton(frame_botoes, text="Editar", width=60, height=24, fg_color="#ffffff", text_color="black", hover_color="#e0e0e0", command=lambda g=gibi: self.editar_gibi(g))
-            btn_edit.pack(side="left", padx=5)
+            ctk.CTkButton(frame_botoes, text="Editar", width=60, height=24, fg_color="#ffffff", text_color="black", hover_color="#e0e0e0", 
+                          command=lambda g=gibi: self.editar_gibi(g)).pack(side="left", padx=5)
 
-            btn_del = ctk.CTkButton(frame_botoes, text="Excluir", width=60, height=24, fg_color="#1a1a1a", text_color="white", hover_color="#000000", command=lambda id_g=gibi['id']: self.deletar_gibi(id_g))
-            btn_del.pack(side="right", padx=5)
+            ctk.CTkButton(frame_botoes, text="Excluir", width=60, height=24, fg_color="#1a1a1a", text_color="white", hover_color="#000000", 
+                          command=lambda g=gibi: self.deletar_gibi(g)).pack(side="right", padx=5)
 
             coluna += 1
             if coluna >= max_colunas:
